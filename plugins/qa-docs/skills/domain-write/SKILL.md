@@ -15,7 +15,7 @@ QA writing test cases, analysts checking new requirements against current behavi
 
 1. Re-read `00-scope.md`, `01-sources.md`, `02-code.md`, `work/plan.md`. Write from the facts `F*`, not from memory. `meta.json` `layout` decides the shape: `domain` (default) below, `mirror` in the section "Mirror of an old page".
 2. Write the pages from `${CLAUDE_PLUGIN_ROOT}/templates/domain/doc/` in the document language (session context; translate the headings and the link texts, keep the file names):
-   - `doc/README.md`: the overview. Summary, the overview diagram, the list of processes with links, links to the reference pages, the glossary, the 5 most important differences, and a section named "Sources" or "Джерела" last. It must fit on about two screens.
+   - `doc/README.md`: the overview. Summary, the overview diagram, the list of processes with links, links to the reference pages, the glossary, the 5 most important differences. The commits, Jira keys and Confluence pages go in the status line under the title; there is no Sources section (D-50). It must fit on about two screens.
    - `doc/flows/<flow>.md`: **one page per process**, usually one per sub-flow of `work/plan.md` (create, modify, cancel, scheduled clean-up, partner notification, ...). File names in lowercase latin with `-`. Summary, diagram, steps, the rules it applies (links to `rules.md`, not copies), alternative and error paths, edge cases, what to test.
    - `doc/reference/`: `rules.md` (every rule `BR*` once, grouped, with an anchor `<a id="brN"></a>`), `states.md`, `data.md`, `config.md`, `integrations.md`.
    - `doc/differences.md`: every claim `D*` that differs or was not found in code. One of the most valuable pages for QA; do not soften it.

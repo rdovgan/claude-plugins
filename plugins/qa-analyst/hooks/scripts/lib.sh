@@ -60,9 +60,9 @@ qa_workspace_repos() {
   done
 }
 
-# Output formats of a report, one per line, in the order they run: tests (05-test-cases.md), the data formats
-# impact, decision, logs, regression (07-10), summary (the answer: 00-README.md, 03-flows.md, 04-findings.md,
-# 06-ticket-notes.md), then the views confluence and visual. summary and tests are on by default.
+# Output formats of a report, one per line, in the order they run: tests (test-cases.md), the data formats
+# impact, decision, logs, regression, summary (answer.md), then the views confluence and visual. One file per
+# format (D-50). summary and tests are on by default.
 # Source: QA_ANALYST_FORMATS (comma list, "none" for none) if set, otherwise the plugin options
 # (/plugin configure qa-analyst@team-plugins), which hooks receive as CLAUDE_PLUGIN_OPTION_<KEY>.
 qa_formats() {
@@ -90,10 +90,10 @@ qa_format_order() {
 # Files a format writes in the task folder.
 qa_format_files() {
   case "$1" in
-    summary) echo 00-README.md 03-flows.md 04-findings.md 06-ticket-notes.md ;;
-    tests) echo 05-test-cases.md ;;
-    impact) echo 07-impact.md ;; decision) echo 08-decision-table.md ;;
-    logs) echo 09-log-stats.md ;; regression) echo 10-regression.md ;;
+    summary) echo answer.md ;;
+    tests) echo test-cases.md ;;
+    impact) echo impact.md ;; decision) echo decision-table.md ;;
+    logs) echo log-stats.md ;; regression) echo regression.md ;;
     confluence) echo confluence-page.md ;; visual) echo visual.json visual.html ;;
   esac
 }

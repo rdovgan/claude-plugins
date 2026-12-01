@@ -22,7 +22,8 @@ gl_context qa-docs "$(qd_out)/glossary.md" "${CLAUDE_PLUGIN_ROOT}" "$root" "$(qd
 command -v "$(qd_conf QA_DOCS_MMDC mmdc)" >/dev/null 2>&1 || echo "qa-docs: mermaid-cli is not installed: diagrams stay as mermaid code without PNG; say so once when a document is written."
 echo "qa-docs: research budget QA_DOCS_MAX_SUBFLOWS=$(qd_conf QA_DOCS_MAX_SUBFLOWS 6) sub-flows per run; agents search inside the repositories in scope, never the whole workspace. A plain question goes to /qa-docs:ask, not a full document."
 fmts="$(qd_formats | tr '\n' ' ')"; fmts="${fmts% }"
-echo "qa-docs: output formats (selected in the formats row or the plugin options): ${fmts:-none}; names: confluence, visual. They are built after a document is approved, or on request: the REPORT button in the formats row, /qa-docs:report <slug>, or the user asking for the Confluence pages or the visual page of a documented domain. Build only the selected ones; publishing to Confluence stays /qa-docs:export."
+echo "qa-docs: output formats (selected in the formats row or the plugin options): ${fmts:-none}; names: confluence, visual. They are built after a document is approved, or on request: the REPORT button in the formats row, /qa-docs:report <slug>, or the user asking for the Confluence pages or the visual page of a documented domain. Build only the selected ones; publishing to Confluence stays /qa-docs:export. After building, report-checker checks them."
+echo "qa-docs: OUTPUT RULES (D-50): ${CLAUDE_PLUGIN_ROOT}/formats/common.md. Answers in chat (/qa-docs:ask too), Jira comments and texts to paste lead with the result: no intro, no restating the question or the problem, no closing summary, no sources section."
 
 # Sources: freshness and failures reported by server/update-sources.sh.
 tsv="$admin/sources.tsv"

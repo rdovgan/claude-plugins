@@ -34,7 +34,7 @@ if [[ "$target" == "$proj"/* ]]; then
   case "$rel" in .claude/*|.mcp.json|.gitignore) exit 0 ;; esac
   case "$base" in CLAUDE.md|CLAUDE.local.md) exit 0 ;; esac
   case "$lower" in *.md|*.mdx|*.markdown|*.txt|*.rst|*.adoc|*.puml|*.mmd|*.drawio) exit 0 ;; esac
-  echo "java-analyst: writing '$file' is blocked: it is not documentation. This plugin does not change code, tests, build files or application configs. Allowed: documents (.md .mdx .txt .rst .adoc .puml .mmd .drawio), CLAUDE.md, .gitignore, .mcp.json and anything under .claude/ inside the project. Put the proposed change in .claude/analysis/<task>/05-proposals.md or 06-implementation-guide.md; the developer implements it. To work outside this plugin's purpose: JAVA_ANALYST_OFF=1." >&2
+  echo "java-analyst: writing '$file' is blocked: it is not documentation. This plugin does not change code, tests, build files or application configs. Allowed: documents (.md .mdx .txt .rst .adoc .puml .mmd .drawio), CLAUDE.md, .gitignore, .mcp.json and anything under .claude/ inside the project. Put the proposed change in .claude/analysis/<task>/analysis.md; the developer implements it. To work outside this plugin's purpose: JAVA_ANALYST_OFF=1." >&2
   exit 2
 fi
 echo "java-analyst: writing '$file' is blocked: it is outside the project directory ($proj). Documents and settings may be written only inside the project." >&2

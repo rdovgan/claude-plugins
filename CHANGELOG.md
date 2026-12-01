@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/), versions follow semver. Every behavior change bumps the version in `plugin.json`.
 
+## java-developer [0.13.0], java-analyst [0.11.0], qa-analyst [0.7.0] and qa-docs [0.7.0] - 2026-12-01
+
+### Changed
+- Result-first outputs (D-50). Reports, Jira comments and chat answers open with the result. They have no intro, no restated problem, no closing recap, and no sources, reading order or metadata. Reports are in English. The rules are in `formats/common.md`, the same file in all four plugins.
+- Each format has a contract, `formats/<format>.md`, holding its reader, template, checks and length limit. The contracts replace the old report templates.
+- One file per format; an enabled format is a required file. Diagrams are drawn where they help, even with `visual` off.
+  - java-analyst: `summary` is now one `analysis.md` (was `00`, `03`-`06`); `dev` is `dev-guide.md`.
+  - qa-analyst: `summary` is now one `answer.md` (was `00`, `03`, `04`, `06`). The other formats lost their number prefixes: `test-cases.md`, `impact.md`, `decision-table.md`, `log-stats.md`, `regression.md`. Data formats put the conclusions first.
+- java-developer: `qa` is now a message to QA, `qa.md` (was `qa-handoff.md`), ready to paste into Jira. It has two kinds, picked from the diff. `change` gives the steps to test. `investigation` covers research with no code: the answer, the queries, endpoint calls or screens that show it, and what QA should do. `--qa=change|investigation` overrides the choice.
+- `pr` and `review` open with the PR title and the verdict.
+- qa-docs: the domain README and the Confluence root page have no Sources section. Commits and requirement links sit in the status line and in "How this page was made". `/qa-docs:ask` answers start with the answer.
+
+### Added
+- `report-checker` subagent in every plugin. After the report is written, it checks the files with a fresh context against the rules and the contracts, greps the cited code, and returns pass/fail with quotes and fixes. The report is fixed for up to 2 rounds; open items are listed to the user. Its verdict is saved to `.check.md`.
+- The Stop hooks require `.check.md` to be newer than the report and reject intro, outro and navigation sections. The shared script is `hooks/scripts/checks.sh`.
+
+### Removed
+- java-developer `templates/qa-handoff.md` and `templates/pr-description.md`; the report templates of java-analyst and qa-analyst (`01-research.md` and `02-interview.md` stay).
+
 ## qa-docs [0.6.2] - 2026-12-01
 
 ### Fixed

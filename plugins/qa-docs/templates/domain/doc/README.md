@@ -1,6 +1,6 @@
 # {{title}}
 
-> Status: {{draft / verified by NAME on DATE}}. Code: {{repo@commit, ...}} ({{YYYY-MM-DD}}). Built by qa-docs from the code: every statement links to the line that does it.
+> Status: {{draft / verified by NAME on DATE}}. Code: {{repo@commit, ...}} ({{YYYY-MM-DD}}). Requirements: {{Jira keys, Confluence pages with links}}.
 
 ## Summary
 
@@ -42,9 +42,3 @@ flowchart LR
 ## Most important differences from Jira and Confluence
 
 - {{up to 5, one line each, with the link to the row in differences.md}}
-
-## Sources
-
-- Code: {{repo@commit for every repository used}}
-- Jira: {{keys}}
-- Confluence: {{page titles with links}}

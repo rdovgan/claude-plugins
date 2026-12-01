@@ -7,6 +7,8 @@
 . "$(dirname "$0")/lib.sh"
 # shellcheck source=glossary.sh
 . "$(dirname "$0")/glossary.sh"
+# shellcheck source=checks.sh
+. "$(dirname "$0")/checks.sh"
 qd_require_jq
 
 input="$(cat)"
@@ -40,7 +42,7 @@ for d in $touched; do
     else
       if [ -f "$doc/README.md" ]; then
         grep -q '^```mermaid' "$doc/README.md" || add "$d/doc/README.md has no overview diagram"
-        grep -qE '^## .*(Sources|Джерела)' "$doc/README.md" || add "$d/doc/README.md has no Sources section (commits, tickets, pages)"
+        grep -qE '^> .*Code: ' "$doc/README.md" || add "$d/doc/README.md has no status line with 'Code: repo@commit' under the title"
       else
         add "$d/doc/README.md is missing: the overview page with links to the other pages"
       fi
@@ -81,6 +83,10 @@ $(printf '%s\n' "$refs" | sed 's/^/    /')"
         visual) [ -f "$dir/visual/visual.html" ] || add "$d: the visual format is in this report but visual/visual.html is missing: run domain-visual" ;;
       esac
     done
+    # report-checker ran after the last build (D-50).
+    built=()
+    while IFS= read -r f; do built+=("$f"); done < <(find "$dir/confluence" "$dir/visual" -type f \( -name '*.html' -o -name 'visual.json' \) -not -path '*/preview/*' -not -name 'visual.html' 2>/dev/null)
+    while IFS= read -r t; do [ -n "$t" ] && add "$t"; done < <(ck_checked "$dir" ${built[@]+"${built[@]}"})
   fi
   # Team terms (D-49): no translation from the glossary's "avoid" column in what this session wrote.
   files=()

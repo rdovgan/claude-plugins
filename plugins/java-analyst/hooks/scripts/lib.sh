@@ -60,9 +60,8 @@ ja_workspace_repos() {
   done
 }
 
-# Output formats of a report, one per line, in the order they run: summary (00-README.md, 03-flows.md,
-# 04-findings.md, 05-proposals.md, 06-implementation-guide.md), dev (07-dev-guide.md), then the views
-# confluence and visual. summary and dev are on by default.
+# Output formats of a report, one per line, in the order they run: summary (analysis.md), dev (dev-guide.md),
+# then the views confluence and visual. One file per format (D-50). summary and dev are on by default.
 # Source: JAVA_ANALYST_FORMATS (comma list, "none" for none) if set, otherwise the plugin options
 # (/plugin configure java-analyst@team-plugins), which hooks receive as CLAUDE_PLUGIN_OPTION_<KEY>.
 ja_formats() {
@@ -86,8 +85,8 @@ ja_format_order() {
 # Files a format writes in the task folder.
 ja_format_files() {
   case "$1" in
-    summary) echo 00-README.md 03-flows.md 04-findings.md 05-proposals.md 06-implementation-guide.md ;;
-    dev) echo 07-dev-guide.md ;;
+    summary) echo analysis.md ;;
+    dev) echo dev-guide.md ;;
     confluence) echo confluence-page.md ;; visual) echo visual.json visual.html ;;
   esac
 }
