@@ -2,7 +2,7 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/), versions follow semver. Every behavior change bumps the version in `plugin.json`.
 
-## java-developer [0.13.0], java-analyst [0.11.0], qa-analyst [0.7.0] and qa-docs [0.7.0] - 2026-11-24
+## java-developer [0.13.0], java-analyst [0.11.0], qa-analyst [0.7.0] and qa-docs [0.7.0] - 2026-12-01
 
 ### Changed
 - Result-first outputs (D-50). Reports, Jira comments and chat answers open with the result. They have no intro, no restated problem, no closing recap, and no sources, reading order or metadata. Reports are in English. The rules are in `formats/common.md`, the same file in all four plugins.
@@ -20,6 +20,11 @@ Format: [Keep a Changelog](https://keepachangelog.com/), versions follow semver.
 
 ### Removed
 - java-developer `templates/qa-handoff.md` and `templates/pr-description.md`; the report templates of java-analyst and qa-analyst (`01-research.md` and `02-interview.md` stay).
+
+## qa-docs [0.6.2] - 2026-12-01
+
+### Fixed
+- `/qa-docs:export` works with the Atlassian MCP server v2, which writes pages with `createConfluenceContent` / `updateConfluenceContent` and runs other operations through `executeRead` / `executeWrite`. The guard refused all of them as "read-only", so no page could be published. It now gives them the same checks as `createConfluencePage` / `updateConfluencePage` (configured space and parent, only pages qa-docs exported, only pages, no moves out of the tree), named or through `executeWrite` on the plugin's own server; lets `executeRead` through for read-style operations (`getContentFormatGuide`, `getConfluenceSpace`) and `discover`; and still blocks `executeDestructive` and every other write. The export skill and the settings template use the new names.
 
 ## java-developer [0.12.1], java-analyst [0.10.1], qa-analyst [0.6.1] and qa-docs [0.6.1] - 2026-11-19
 
