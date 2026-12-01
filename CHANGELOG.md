@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/), versions follow semver. Every behavior change bumps the version in `plugin.json`.
 
+## qa-docs [0.6.2] - 2026-12-01
+
+### Fixed
+- `/qa-docs:export` works with the Atlassian MCP server v2, which writes pages with `createConfluenceContent` / `updateConfluenceContent` and runs other operations through `executeRead` / `executeWrite`. The guard refused all of them as "read-only", so no page could be published. It now gives them the same checks as `createConfluencePage` / `updateConfluencePage` (configured space and parent, only pages qa-docs exported, only pages, no moves out of the tree), named or through `executeWrite` on the plugin's own server; lets `executeRead` through for read-style operations (`getContentFormatGuide`, `getConfluenceSpace`) and `discover`; and still blocks `executeDestructive` and every other write. The export skill and the settings template use the new names.
+
 ## java-developer [0.12.1], java-analyst [0.10.1], qa-analyst [0.6.1] and qa-docs [0.6.1] - 2026-11-19
 
 ### Fixed

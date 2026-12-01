@@ -25,6 +25,9 @@
       "mcp__plugin_qa-docs_jira__getJiraIssue",
       "mcp__plugin_qa-docs_jira__searchJiraIssuesUsingJql",
       "mcp__plugin_qa-docs_jira__getJiraIssueRemoteIssueLinks",
+      "mcp__plugin_qa-docs_jira__getConfluenceContent",
+      "mcp__plugin_qa-docs_jira__searchConfluence",
+      "mcp__plugin_qa-docs_jira__discover",
       "mcp__plugin_qa-docs_jira__getConfluencePage",
       "mcp__plugin_qa-docs_jira__getConfluencePageDescendants",
       "mcp__plugin_qa-docs_jira__getConfluencePageFooterComments",
@@ -33,6 +36,9 @@
       "mcp__plugin_qa-docs_jira__getAccessibleAtlassianResources"
     ],
     "ask": [
+      "mcp__plugin_qa-docs_jira__createConfluenceContent",
+      "mcp__plugin_qa-docs_jira__updateConfluenceContent",
+      "mcp__plugin_qa-docs_jira__executeWrite",
       "mcp__plugin_qa-docs_jira__createConfluencePage",
       "mcp__plugin_qa-docs_jira__updateConfluencePage",
       "mcp__plugin_qa-docs_jira__createConfluenceFooterComment"

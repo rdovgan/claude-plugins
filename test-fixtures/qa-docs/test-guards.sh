@@ -94,6 +94,27 @@ t "update moves page to other space" 2 guard-mcp.sh "$(m mcp__plugin_qa-docs_jir
 t "create via another Atlassian server" 2 guard-mcp.sh "$(m mcp__claude_ai_Atlassian_Rovo__createConfluencePage '{"spaceId":"QA","parentId":"1000"}')"
 t "send mail" 2 guard-mcp.sh "$(m mcp__claude_ai_Gmail__send_message '{}')"
 
+# mcp, Atlassian server v2: createConfluenceContent / updateConfluenceContent and the execute family
+x() { jq -nc --arg t "mcp__plugin_qa-docs_jira__$1" --arg n "$2" --argjson i "$3" '{tool_name:$t,tool_input:{name:$n,cloudId:"c",inputs:$i}}'; }
+t "v2 create page in target" 0 guard-mcp.sh "$(m mcp__plugin_qa-docs_jira__createConfluenceContent '{"spaceId":"QA","parentId":"1000","body":"x"}')"
+t "v2 create page, other space" 2 guard-mcp.sh "$(m mcp__plugin_qa-docs_jira__createConfluenceContent '{"spaceId":"ENG","parentId":"1000","body":"x"}')"
+t "v2 create page, no parent" 2 guard-mcp.sh "$(m mcp__plugin_qa-docs_jira__createConfluenceContent '{"spaceId":"QA","body":"x"}')"
+t "v2 create blog post" 2 guard-mcp.sh "$(m mcp__plugin_qa-docs_jira__createConfluenceContent '{"type":"blogpost","spaceId":"QA","parentId":"1000"}')"
+t "v2 update exported page" 0 guard-mcp.sh "$(m mcp__plugin_qa-docs_jira__updateConfluenceContent '{"contentId":"77","body":"x"}')"
+t "v2 update unknown page" 2 guard-mcp.sh "$(m mcp__plugin_qa-docs_jira__updateConfluenceContent '{"contentId":"5","body":"x"}')"
+t "v2 update moves page out of tree" 2 guard-mcp.sh "$(m mcp__plugin_qa-docs_jira__updateConfluenceContent '{"contentId":"77","parentId":"5"}')"
+t "executeWrite create in target" 0 guard-mcp.sh "$(x executeWrite createConfluenceContent '{"spaceId":"QA","parentId":"1000"}')"
+t "executeWrite create, other parent" 2 guard-mcp.sh "$(x executeWrite createConfluenceContent '{"spaceId":"QA","parentId":"5"}')"
+t "executeWrite update exported page" 0 guard-mcp.sh "$(x executeWrite updateConfluenceContent '{"content_id":"77"}')"
+t "executeWrite other operation" 2 guard-mcp.sh "$(x executeWrite transitionJiraIssue '{}')"
+t "executeDestructive" 2 guard-mcp.sh "$(x executeDestructive updateConfluenceContent '{"contentId":"77"}')"
+t "executeRead format guide" 0 guard-mcp.sh "$(x executeRead getContentFormatGuide '{"toolName":"createConfluencePage"}')"
+t "executeRead space" 0 guard-mcp.sh "$(x executeRead getConfluenceSpace '{"spaceIdOrKey":"QA"}')"
+t "executeRead with a write name" 2 guard-mcp.sh "$(x executeRead createConfluenceContent '{"spaceId":"QA","parentId":"1000"}')"
+t "v2 read content" 0 guard-mcp.sh "$(m mcp__plugin_qa-docs_jira__getConfluenceContent '{"content_id":"77"}')"
+t "discover" 0 guard-mcp.sh "$(m mcp__plugin_qa-docs_jira__discover '{"query":"x"}')"
+t "executeWrite via another server" 2 guard-mcp.sh "$(jq -nc '{tool_name:"mcp__plugin_java-developer_jira__executeWrite",tool_input:{name:"createConfluenceContent",inputs:{spaceId:"QA",parentId:"1000"}}}')"
+
 # reference check and stop hook
 printf '# R\n\n- ok `core-module/src/A.java:2`\n- past end `core-module/src/A.java:99`\n- missing `core-module/src/B.java`\n- doc link `work/plan.md`\n' > "$W/qa-docs/domains/refunds/domain.md"
 out="$("$P/scripts/check-refs.sh" "$W/qa-docs/domains/refunds/domain.md")"
