@@ -137,7 +137,7 @@ jt_plugin_enabled() {
   return 1
 }
 
-# Report formats (D-48), one per line, in the order they run: review (review.md), pr (pr.md), qa (qa-handoff.md),
+# Report formats (D-48), one per line, in the order they run: review (review.md), pr (pr.md), qa (qa.md),
 # summary (a session note in the Obsidian vault, no file here). Written to .claude/reports/<KEY>/ only when the
 # developer asks for the report. pr and qa are on by default.
 # Source: JAVA_DEVELOPER_FORMATS (comma list, "none" for none) if set, otherwise the plugin options
@@ -161,6 +161,6 @@ jt_format_order() {
   done
 }
 jt_format_file() {
-  case "$1" in review) echo review.md ;; pr) echo pr.md ;; qa) echo qa-handoff.md ;; esac
+  case "$1" in review) echo review.md ;; pr) echo pr.md ;; qa) echo qa.md ;; esac
 }
 jt_reports_dir() { printf '%s/.claude/reports' "$(jt_project_dir)"; }

@@ -1,7 +1,7 @@
 {
   "name": "java-developer",
-  "version": "0.12.1",
-  "description": "Maven project setup for Claude Code, secret protection, automatic checks and a single task workflow for Java teams, with a report on request (PR description, QA handoff, self-review, session note)",
+  "version": "0.13.0",
+  "description": "Maven project setup for Claude Code, secret protection, automatic checks and a single task workflow for Java teams, with a checked report on request (PR description, message to QA, self-review, session note)",
   "author": {
     "name": "Java Team Tech Lead"
   },
@@ -14,8 +14,8 @@
     },
     "qa_handoff": {
       "type": "boolean",
-      "title": "QA handoff",
-      "description": "In every report, qa-handoff.md: what changed in product words, how to test it (checks from the spec's acceptance criteria, test data), areas to retest, and a comment ready to paste into the Jira ticket for QA.",
+      "title": "Message to QA",
+      "description": "In every report, qa.md: a message to QA, ready to paste into Jira. After a code change: what a user sees differently and the steps to test it. After an investigation with no code: the answer, the queries, calls or screens that show it, and what QA should do.",
       "default": true
     },
     "review": {

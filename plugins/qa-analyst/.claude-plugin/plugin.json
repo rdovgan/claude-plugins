@@ -1,6 +1,6 @@
 {
   "name": "qa-analyst",
-  "version": "0.6.1",
+  "version": "0.7.0",
   "description": "Analysis-only assistant for QA: answers questions about tickets, linked requirements, logs, the database and the code in conversation, and writes a report in the formats you pick (summary, test cases, impact, decision table, log statistics, regression scope, Confluence page, visual page) only when you ask. No code examples, never changes code.",
   "author": {
     "name": "Java Team Tech Lead"
@@ -9,37 +9,37 @@
     "summary": {
       "type": "boolean",
       "title": "Summary",
-      "description": "In every report: the answer and next steps (00-README.md), business flow charts (03-flows.md), findings with evidence and requirements coverage (04-findings.md), ready-to-paste ticket notes (06-ticket-notes.md).",
+      "description": "In every report, answer.md: the verdict in the first line, why (facts with the query, call or log line that shows each), who is affected, what QA should do next, and the bug report or ticket comment ready to paste.",
       "default": true
     },
     "tests": {
       "type": "boolean",
       "title": "Test cases",
-      "description": "In every report, 05-test-cases.md: test cases TC-* with requirements, type, priority, preconditions, test data and steps with an expected result on each step.",
+      "description": "In every report, test-cases.md: test cases TC-* with requirements, type, priority, preconditions, test data and steps with an expected result on each step.",
       "default": true
     },
     "impact": {
       "type": "boolean",
       "title": "Impact in numbers",
-      "description": "In every report, 07-impact.md: how many records, users and partners are affected, counted in the database (a SELECT behind every number), by status, partner and day, with conclusions on size, trend and priority.",
+      "description": "In every report, impact.md: size, trend and severity first, then the conclusions and the counts by status, partner and day, with a SELECT behind every number.",
       "default": false
     },
     "decision_table": {
       "type": "boolean",
       "title": "Decision table",
-      "description": "In every report, 08-decision-table.md: every combination of conditions with the expected result from the requirements and today's result, the status transitions, the gaps in the requirements, with conclusions.",
+      "description": "In every report, decision-table.md: how many combinations behave wrongly first, then the conclusions, every combination of conditions with the expected result from the requirements and today's, the status transitions and the gaps in the requirements.",
       "default": false
     },
     "logs": {
       "type": "boolean",
       "title": "Log statistics",
-      "description": "In every report, 09-log-stats.md: errors by type and hour, first and last time, share of requests, lined up with deploys and commits, with conclusions. Only when the task has logs.",
+      "description": "In every report, log-stats.md: the main error, since when and what it lines up with first, then the conclusions and errors by type and hour. Only when the task has logs.",
       "default": false
     },
     "regression": {
       "type": "boolean",
       "title": "Regression scope",
-      "description": "In every report, 10-regression.md: what changed in the code between two releases or commits, which business areas it touches, what to retest in which order, a checklist, with conclusions on the risk.",
+      "description": "In every report, regression.md: the risk and what to retest first, a checklist in priority order, then the changes between two releases or commits and the areas they touch.",
       "default": false
     },
     "visual_artifact": {

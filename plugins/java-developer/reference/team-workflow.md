@@ -14,7 +14,7 @@ Template. Replace the defaults below with your team's own rules (or keep them if
 
 ## Pull requests and CI
 
-- Title `<TICKET> <short summary>`; description from `templates/pr-description.md`.
+- Title `<TICKET> <short summary>`; description in the shape of `formats/pr.md`.
 - Merge strategy and the number of approvals: as your team agreed (write it here).
 - Hotfix: branch from the base branch; an authorized person may skip parts of the flow; tests, code style and refactoring are cleaned up afterwards on the same ticket.
 

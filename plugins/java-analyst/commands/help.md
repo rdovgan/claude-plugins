@@ -16,8 +16,8 @@ Output exactly this cheat sheet, then stop:
 
 | Format | Default | Flag | For whom | Result |
 | --- | --- | --- | --- | --- |
-| summary | on | `--summary` | everyone | `00-README.md` (recommended solution, reading order, open questions), `03-flows.md` (current and proposed flows), `04-findings.md` (risks, pitfalls, legacy, impact on other repos), `05-proposals.md` (options with trade-offs and code examples), `06-implementation-guide.md` (steps with acceptance criteria and tests) |
-| dev | on | `--dev` | a developer who codes it alone and wants it explained | `07-dev-guide.md`: UML and sequence diagrams, the patterns to follow with real reference code, templates with TODOs for the new classes and tests; explains, does not write the solution |
+| summary | on | `--summary` | everyone | `analysis.md`: the recommended solution with effort and risk, how the code works now, requirements against the code, the options compared, the plan with criteria and tests |
+| dev | on | `--dev` | a developer who codes it alone and wants it explained | `dev-guide.md`: UML and sequence diagrams, the patterns to follow with real reference code, templates with TODOs for the new classes and tests; explains, does not write the solution |
 | visual | off | `--visual` | those who read visually | interactive page: recommendation, diagrams, requirements chart, options with effort and risk, the plan; details open on hover. Published as a private Artifact on claude.ai |
 | confluence | off | `--confluence` | BA, PM, QA, the whole team | `confluence-page.md`: a plain overview with the main cases, the proposed solution, decisions and open questions, ready to paste into Confluence |
 
@@ -25,6 +25,6 @@ Working files, never checked: `notes.md` (the conversation's record), `01-resear
 
 **Rules that will stop the agent:** no writes to source code, tests, build files (`pom.xml`, `package.json`) or application configs; writes only inside the project; only read-only shell commands (`ls`, `grep`, `sed -n`, `git log/diff/show`, `npm ls`, ...); no reading `.env`/prod configs; Jira and the DB are read-only.
 
-**Tips:** in `/java-analyst:analyze` the interview starts by showing how the task was understood: correct it there, it is the cheapest moment; it does not ask what the ticket or Confluence already answer, so a short interview is normal; requirements get ids (`R1`, `R2`, ...) that every document refers to; documents are written in the language you use. To continue a task, mention its key: the notes are read first. `JAVA_ANALYST_OFF=1 claude` switches the guards off for work outside this plugin's purpose.
+**Tips:** in `/java-analyst:analyze` the interview starts by showing how the task was understood: correct it there, it is the cheapest moment; it does not ask what the ticket or Confluence already answer, so a short interview is normal; requirements get ids (`R1`, `R2`, ...) that every document refers to; reports are written in English, result first, and `report-checker` checks each one before you get it (`.check.md` in the task folder). To continue a task, mention its key: the notes are read first. `JAVA_ANALYST_OFF=1 claude` switches the guards off for work outside this plugin's purpose.
 
 **Terms:** in Ukrainian texts, terms from the code and developer jargon stay in English, following the glossary (`glossary.md` in the workspace root). If a term comes out translated, say so: the agent fixes it and adds it to the glossary.

@@ -25,7 +25,8 @@ if jt_plugin_enabled java-analyst; then
 fi
 
 fmts="$(jt_formats | tr '\n' ' ')"; fmts="${fmts% }"
-echo "java-developer: REPORT on request only (D-48): when the developer presses the REPORT button in the formats row, runs /java-developer:report, or asks for the PR description, the QA handoff or the report in words, run the task-report skill. It writes only the selected formats (now: ${fmts:-none}; names: pr, qa, review, summary) to .claude/reports/<KEY>/. Never write a report unasked."
+echo "java-developer: REPORT on request only (D-48): when the developer presses the REPORT button in the formats row, runs /java-developer:report, or asks for the PR description, a message to QA or the report in words, run the task-report skill. It writes only the selected formats (now: ${fmts:-none}; names: pr, qa, review, summary) to .claude/reports/<KEY>/, in English, and has report-checker check them. Never write a report unasked."
+echo "java-developer: OUTPUT RULES (D-50): ${CLAUDE_PLUGIN_ROOT}/formats/common.md. Answers in chat, Jira comments and texts to paste lead with the result: no intro, no restating the task or the problem, no closing summary, no sources section. Read the file before writing any text the developer will paste."
 root_git="$(jt_project_dir)/.git"
 if [ -d "$root_git" ]; then
   mkdir -p "$root_git/info" 2>/dev/null

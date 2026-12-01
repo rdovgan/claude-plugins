@@ -11,7 +11,7 @@ allowed-tools: Read, Write, Edit, Bash, Glob, Grep
 ## Who reads it and what changes against doc/
 
 - Business words first. Class and method names stay in the "Code references" expands; the text says what the system does.
-- Every page answers "what do I need this for" in its first lines (an info panel), and the root page routes readers by task ("I need to... → page"), as the team's own handbook pages do.
+- Every page opens with its key facts in an info panel: the 2-4 lines a reader needs most, not a description of the page (D-50). The root page routes readers by task ("I need to... → page"), as the team's own handbook pages do.
 - Code references move out of the sentences into a collapsed "Code references" expand at the end of the section, a table `statement | reference`. Every reference of `doc/` is kept: the check scripts verify them here too.
 - Exact values stay exact. Tables for anything with more than two attributes; lists for steps.
 - What matters gets a panel: `panel-warning` for differences from requirements and dangerous behaviour, `panel-note` for edge cases, `panel-info` for the summary. At most three panels on a page.

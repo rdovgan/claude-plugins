@@ -29,7 +29,8 @@ Then in `claude`: `/mcp` → `jira` → log in, and `/<plugin>:onboarding` for a
 ## How the plugins work
 
 - **Talk first.** Ask questions in chat; answers cost no documents. What is settled is kept in a short `notes.md` per task.
-- **Report on request.** Pick the formats in the row above the prompt (violet = on, click to switch) and press the yellow **▶ REPORT** button, run `/<plugin>:report`, or say "make the report". Only the selected formats are written, and only they are checked.
+- **Report on request.** Pick the formats in the row above the prompt (violet = on, click to switch) and press the yellow **▶ REPORT** button, run `/<plugin>:report`, or say "make the report". Each selected format is one required file; nothing else is written.
+- **Result first, checked.** Reports, Jira comments and chat answers open with the result: no intro, no restated problem, no recap, no sources section. Reports are in English. After writing, `report-checker`, a subagent that has not seen the conversation, checks every file against `formats/common.md` and the format's contract in `formats/<format>.md`. The report is fixed for up to 2 rounds. Anything still open is listed to you.
 - **Team terms stay as the team says them.** In Ukrainian texts, terms from the code and developer jargon stay in English (`nightly rate`, `unbundling`, `задеплоїти`), following a glossary; a report with a listed wrong translation is sent back. Add your terms to `glossary.md` in the workspace root.
 - **Hooks enforce the rules.** Secrets cannot be read; the analysts and qa-docs cannot change code and use Jira, Confluence and the DB read-only.
 
@@ -41,9 +42,9 @@ First time in a project: say "initialize the project" (writes `CLAUDE.md` and `.
 
 | Format | Default | Result in `.claude/reports/<KEY>/` |
 | --- | --- | --- |
-| `pr` | on | PR title and description from the team template |
-| `qa` | on | Handoff for QA: what changed, how to test, Jira comment |
-| `review` | off | Self-review by `java-reviewer` |
+| `pr` | on | `pr.md`: PR title and description |
+| `qa` | on | `qa.md`: a message to QA, ready to paste into Jira. After a change: what is different and the steps to test it. After research with no code: the answer, the queries, calls or screens that show it, and what QA should do. The kind is picked from the diff; `--qa=investigation` forces it |
+| `review` | off | `review.md`: self-review by `java-reviewer`, verdict first |
 | `summary` | off | Session note in Obsidian |
 
 Commands: `/java-developer:report`, `/java-developer:review`, `/java-developer:update-claude-md`. `JAVA_TEAM_SKIP_VERIFY=1` skips the tests on stop.
@@ -54,8 +55,8 @@ Analysis before anyone writes code. Ask about the task in chat; `/java-analyst:a
 
 | Format | Default | Result |
 | --- | --- | --- |
-| `summary` | on | Flows, findings, solution options, implementation guide |
-| `dev` | on | Developer guide: UML, patterns with reference code, templates |
+| `summary` | on | `analysis.md`: recommendation, how it works now, options, step-by-step plan |
+| `dev` | on | `dev-guide.md`: UML, patterns with reference code, templates |
 | `visual` | off | Interactive page, published as a private Artifact |
 | `confluence` | off | Page for the team, ready to paste into Confluence |
 
@@ -65,12 +66,12 @@ For QA who need an answer, not a fix. Reads the ticket and its Confluence pages,
 
 | Format | Default | Result |
 | --- | --- | --- |
-| `summary` | on | The answer, flows, findings, ready-to-paste ticket text |
-| `tests` | on | Test cases with steps and expected results |
-| `impact` | off | Affected records in numbers, with the queries |
-| `decision` | off | Decision table of the business rule |
-| `logs` | off | Error statistics from the logs |
-| `regression` | off | What changed between releases and what to retest |
+| `summary` | on | `answer.md`: verdict, why (with evidence), who is affected, ready-to-paste ticket text |
+| `tests` | on | `test-cases.md`: steps and expected results |
+| `impact` | off | `impact.md`: affected records in numbers, with the queries |
+| `decision` | off | `decision-table.md`: decision table of the business rule |
+| `logs` | off | `log-stats.md`: error statistics from the logs |
+| `regression` | off | `regression.md`: what changed between releases and what to retest |
 | `visual` | off | Interactive page, published as a private Artifact |
 | `confluence` | off | Page for the team, ready to paste into Confluence |
 
